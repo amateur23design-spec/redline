@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="touch-icon-v2.png">
-<link rel="icon" type="image/png" href="icon-v2-192.png">
+<link rel="apple-touch-icon" href="touch-icon-v3.png">
+<link rel="icon" type="image/png" href="icon-v3-192.png">
 <meta name="apple-mobile-web-app-title" content="Redline">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Redline Gym Journal</title>
@@ -341,7 +341,7 @@ label.f{font-size:13px;color:var(--mute);font-weight:400;text-transform:none;let
 .toast{font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:none}
 .day.mini2{min-height:0;padding:12px 14px;justify-content:flex-start;gap:2px}
 .day.mini2 b{font-size:15px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none;border-radius:8px;box-shadow:0 4px 14px -4px rgba(206,28,46,.6)}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 14px -6px rgba(232,30,50,.6)}
 </style>
 </head>
 <body>
@@ -581,7 +581,7 @@ const closeS=n=>{$('#sh-'+n).classList.remove('open');if(!document.querySelector
 let askCb=null;
 function ask(title,msg,ok,cb){$('#askPan').innerHTML=`<div class="grab"></div><h3 style="margin:8px 0 6px;font-size:18px">${esc(title)}</h3><p class="muted" style="margin:0 0 18px">${esc(msg)}</p><div class="row"><button class="ghost" data-act="close" data-s="ask" style="flex:1">Cancel</button><button class="pill" data-act="askok" style="flex:1">${esc(ok)}</button></div>`;askCb=cb;openS('ask')}
 
-const LOGO=`<svg class="logo" viewBox="0 0 32 32" aria-label="Redline"><defs><radialGradient id="lgA" cx=".2" cy=".05" r=".8"><stop offset="0" stop-color="#e2969e"/><stop offset=".45" stop-color="#ce1c2e"/><stop offset="1" stop-color="#3a060c"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgA)"/><g fill="#fff"><rect x="10.8" y="14.5" width="10.4" height="3" rx=".6"/><rect x="5.2" y="10.4" width="5.6" height="11.2" rx="2.4"/><rect x="21.2" y="10.4" width="5.6" height="11.2" rx="2.4"/><rect x="3.1" y="13.2" width="1.8" height="5.6" rx=".9"/><rect x="27.1" y="13.2" width="1.8" height="5.6" rx=".9"/></g></svg>`;
+const LOGO=`<svg class="logo" viewBox="0 0 32 32" aria-label="Redline"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4aab2"/><stop offset=".5" stop-color="#e81e32"/><stop offset="1" stop-color="#7a0814"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#060304"/><g fill="url(#lgA)"><rect x="10.8" y="14.5" width="10.4" height="3" rx=".6"/><rect x="5.2" y="10.4" width="5.6" height="11.2" rx="2.4"/><rect x="21.2" y="10.4" width="5.6" height="11.2" rx="2.4"/><rect x="3.1" y="13.2" width="1.8" height="5.6" rx=".9"/><rect x="27.1" y="13.2" width="1.8" height="5.6" rx=".9"/></g></svg>`;
 /* ---------- views ---------- */
 let view='home',hSel=null,bv={range:7,focus:null,mus:null,g:'chest'},pk={g:'sug',q:''},detId=null;
 function nav(){const tabs={home:['home','Home'],history:['cal','History'],body:['body','Body'],progress:['chart','Progress']};document.querySelectorAll('.nav [data-tab]').forEach(a=>{const[i,l]=tabs[a.dataset.tab];a.innerHTML=ic(i)+l;a.classList.toggle('on',a.dataset.tab===view);a.setAttribute('aria-current',a.dataset.tab===view?'page':'false')});$('.nav .plus').innerHTML=ic('plus',26)}
